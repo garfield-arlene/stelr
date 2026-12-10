@@ -167,7 +167,9 @@
                             background: rgba(0,229,160,0.08); }
     .pager-pages span.disabled { opacity: 0.35; padding: 0.3rem 0.55rem; border: 1px solid var(--border); }
     .pager-pages .gap { padding: 0 0.2rem; }
-    .pager-bottom .pager-info, .pager-bottom form { display: none; }
+    .pager-jump input { padding: 0.3rem 0.4rem; font-size: 0.75rem; text-align: center;
+                        font-family: var(--mono); }
+    .pager-bottom .pager-info, .pager-bottom form.per-page { display: none; }
     .pager-bottom { justify-content: flex-end; }
     /* URL column: hidden by default (titles are links); toggled per device. */
     html.url-hidden #links-table .url-col, html.url-hidden #links-table .link-url { display: none; }
@@ -465,7 +467,7 @@
     <button type="button" class="btn btn-sm url-toggle" id="url-toggle-btn" onclick="toggleUrlColumn()"
             aria-controls="links-table"><span class="when-shown">Hide URL</span><span class="when-hidden">Show URL</span></button>
     {% endif %}
-    <form method="GET" action="/">
+    <form method="GET" action="/" class="per-page">
       {% for k in ['q', 'rank_op', 'rank_val', 'group'] %}
         {% set v = request.args.get(k, '') %}
         {% if v %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}
@@ -503,6 +505,21 @@
       <span class="disabled" aria-hidden="true">›</span><span class="disabled" aria-hidden="true">»</span>
       {% endif %}
     </div>
+    {#- Jump straight to any page: type a number and press Enter (or Go). #}
+    <form method="GET" action="/" class="pager-jump">
+      {%- for k, v in [('q', filter_q), ('rank_op', filter_rank_op), ('rank_val', filter_rank_val), ('group', filter_group)] if v %}
+      <input type="hidden" name="{{ k }}" value="{{ v }}">
+      {%- endfor %}
+      <input type="hidden" name="sort" value="{{ sort_field }}">
+      <input type="hidden" name="dir" value="{{ sort_dir }}">
+      <label for="jump-{{ extra_class or 'top' }}">Page</label>
+      <input type="number" id="jump-{{ extra_class or 'top' }}" name="page" value="{{ cur }}"
+             min="1" max="{{ pages }}" step="1" inputmode="numeric" required
+             style="width: {{ (pages|string|length) + 3 }}ch" aria-label="Page number, 1 to {{ pages }}"
+             onfocus="this.select()">
+      <span>of {{ '{:,}'.format(pages) }}</span>
+      <button type="submit" class="btn btn-secondary btn-sm">Go</button>
+    </form>
     {% endif %}
   </nav>
   {%- endmacro %}
