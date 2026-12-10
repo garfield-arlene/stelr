@@ -1,6 +1,6 @@
 # 🔗 Stelr
 
-**v6.3.1** · [AGPL-3.0](LICENSE)
+**v6.4.0** · [AGPL-3.0](LICENSE)
 
 Stelr is a web app for saving, organizing, and ranking URLs. Add any link with a
 title and a numeric rank — Stelr keeps them sorted and accessible from any browser.
@@ -12,6 +12,7 @@ and approval.
 ## New features and bug fixes
 
 - Link titles are now clickable, so the URL column is hidden by default on every device (use **Show URL** to bring it back)
+- **Go to page** — a **Page [ ] of N** box next to the page buttons jumps straight to any page
 - Links whose URL isn't a web or email address (e.g. `javascript:`) are no longer clickable on the dashboard or the admin page
 - **Pagination** — the dashboard shows links a page at a time, with a **Rows per page** choice (10–500, remembered per user). With MySQL or PostgreSQL, filtering, sorting and paging run in the database, so large collections load quickly
 - `GET /api/links` accepts optional `page` and `per_page` parameters and returns the totals in response headers
@@ -139,6 +140,10 @@ links you're looking at (e.g. *Showing 51–100 of 1,234 links*). Use the page
 buttons (« ‹ 1 2 3 … › ») to move between pages, and the **Rows per page**
 dropdown to choose 10, 25, 50, 100, 250 or 500. The default is 50, and your
 choice is saved to your account, so it follows you to other devices.
+
+To jump straight to a page, type its number in the **Page [ ] of N** box next
+to the page buttons and press Enter (or **Go**). A number past the last page
+takes you to the last page.
 
 Changing a filter or the sort order starts again from page 1. Editing or
 deleting a link brings you back to the page you were on.
