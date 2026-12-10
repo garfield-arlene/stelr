@@ -167,6 +167,11 @@
                             background: rgba(0,229,160,0.08); }
     .pager-pages span.disabled { opacity: 0.35; padding: 0.3rem 0.55rem; border: 1px solid var(--border); }
     .pager-pages .gap { padding: 0 0.2rem; }
+    /* No spinner arrows: on desktop they covered the digits in a box this
+       narrow, and Enter/Go is the way to use it anyway. */
+    .pager-jump input { -moz-appearance: textfield; appearance: textfield; }
+    .pager-jump input::-webkit-inner-spin-button,
+    .pager-jump input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
     .pager-jump input { padding: 0.3rem 0.4rem; font-size: 0.75rem; text-align: center;
                         font-family: var(--mono); }
     .pager-bottom .pager-info, .pager-bottom form.per-page { display: none; }
@@ -515,7 +520,7 @@
       <label for="jump-{{ extra_class or 'top' }}">Page</label>
       <input type="number" id="jump-{{ extra_class or 'top' }}" name="page" value="{{ cur }}"
              min="1" max="{{ pages }}" step="1" inputmode="numeric" required
-             style="width: {{ (pages|string|length) + 3 }}ch" aria-label="Page number, 1 to {{ pages }}"
+             style="width: calc({{ (pages|string|length) + 1 }}ch + 0.8rem + 2px)" aria-label="Page number, 1 to {{ pages }}"
              onfocus="this.select()">
       <span>of {{ '{:,}'.format(pages) }}</span>
       <button type="submit" class="btn btn-secondary btn-sm">Go</button>
