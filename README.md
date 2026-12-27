@@ -32,6 +32,9 @@ type a number and press Enter.
 - REST API endpoints for wallpapers: desktop clients can fetch and download the same wallpaper the dashboard shows, and admins can manage the Pixabay API key
 - Third-party API keys are stored encrypted, using a key derived from `SECRET_KEY`
 
+![The dashboard with a night-sky wallpaper behind frosted panels](screenshots/stelr-wallpaper-2026-12-26.png)
+*Simulated: the wallpaper here is a generated starfield, not a Pixabay photo.*
+
 ### 6.0 — Desktop app and browser extension
 - **Desktop app for Windows, macOS, and Linux**, including a native Flatpak package on Linux alongside the tarball/`make install` option
 - Desktop app: group support (organize bookmarks into folders and filter by group, matching the web UI), the app's version in the window title and a status label, and a fix for the Linux icon not appearing in the dock, taskbar, or app switcher
@@ -192,6 +195,8 @@ show it again. Click **Revoke** on a token to invalidate it immediately.
 Click **Wallpaper** in the header to put a photo behind your dashboard. This
 needs a Pixabay API key added by your admin (see [Wallpaper
 Sources](#wallpaper-sources)); until then the option is greyed out.
+
+![The Wallpaper settings dialog](screenshots/stelr-wallpaper-settings-2026-12-26.png)
 
 - **Source** — where images come from. Pixabay is the only source today.
 - **Image selection** — *Keywords* (default) takes a comma-separated list
