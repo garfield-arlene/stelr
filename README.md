@@ -9,27 +9,38 @@ and approval.
 
 ---
 
-## New features and bug fixes
+![The Stelr dashboard](screenshots/stelr-dashboard-2026-12-09.png)
 
-- Link titles are now clickable, so the URL column is hidden by default on every device (use **Show URL** to bring it back)
-- **Go to page** — a **Page [ ] of N** box next to the page buttons jumps straight to any page
+## What's new
+
+### 6.4 — Go to page
+A **Page [ ] of N** box next to the page buttons jumps straight to any page:
+type a number and press Enter.
+
+![The pager, with the Go to page box on the right](screenshots/stelr-pager-2026-12-09.png)
+
+### 6.3 — Clickable titles
+- Link titles are now links (marked ↗), so the URL column is hidden by default on every device. Use **Show URL** to bring it back
 - Links whose URL isn't a web or email address (e.g. `javascript:`) are no longer clickable on the dashboard or the admin page
-- **Pagination** — the dashboard shows links a page at a time, with a **Rows per page** choice (10–500, remembered per user). With MySQL or PostgreSQL, filtering, sorting and paging run in the database, so large collections load quickly
+
+### 6.2 — Pagination
+- The dashboard shows links a page at a time, with a **Rows per page** choice (10–500, remembered per user). With MySQL or PostgreSQL, filtering, sorting and paging run in the database, so large collections load quickly
 - `GET /api/links` accepts optional `page` and `per_page` parameters and returns the totals in response headers
-- **Wallpapers** — each user can put a dimmed, optionally blurred photo from Pixabay behind their dashboard, chosen at random or from their own keywords (needs a Pixabay API key added by the admin)
+
+### 6.1 — Wallpapers
+- Each user can put a dimmed, optionally blurred photo from Pixabay behind their dashboard, chosen at random or from their own keywords (needs a Pixabay API key added by the admin)
 - REST API endpoints for wallpapers: desktop clients can fetch and download the same wallpaper the dashboard shows, and admins can manage the Pixabay API key
 - Third-party API keys are stored encrypted, using a key derived from `SECRET_KEY`
-- **Desktop app now available for Windows, macOS, and Linux** — including a native Flatpak package on Linux, alongside the existing tarball/`make install` option
-- Desktop app: added group support — organize bookmarks into folders and filter by group, matching the web UI
-- Desktop app: the window title and a status label now show the app's version
-- Desktop app (Linux): fixed the app icon not appearing in the dock, taskbar, or app switcher
-- Browser extension: required opt-in warning before connecting to a plain-HTTP, non-localhost Stelr server, since credentials and the API token would otherwise cross the network unencrypted
-- Fixed the browser extension failing to request server permissions on Firefox versions before 128
-- Browser extension: clearer error messages when the server can't be reached, including guidance for Firefox's Local Network Access protection blocking self-hosted servers on a local network
+
+### 6.0 — Desktop app and browser extension
+- **Desktop app for Windows, macOS, and Linux**, including a native Flatpak package on Linux alongside the tarball/`make install` option
+- Desktop app: group support (organize bookmarks into folders and filter by group, matching the web UI), the app's version in the window title and a status label, and a fix for the Linux icon not appearing in the dock, taskbar, or app switcher
+- Browser extension: a required opt-in warning before connecting to a plain-HTTP, non-localhost Stelr server, since credentials and the API token would otherwise cross the network unencrypted
+- Browser extension: fixed requesting server permissions on Firefox versions before 128, and clearer errors when the server can't be reached, including guidance for Firefox's Local Network Access protection
 
 ## Features
 
-- Save URLs with a title and rank
+- Save URLs with a title and rank, and open them by clicking the title
 - Edit or delete any saved link
 - Links are always displayed sorted by rank (lowest first)
 - User accounts with login, session timeout, and logout
@@ -44,7 +55,7 @@ and approval.
 - Filter entries by keyword (substring) in title or URL
 - Filter entries by rank using a numerical comparison (<, <=, ==, >=, >)
 - Group links into folders, and sort entries by clicking a column header
-- Pagination with a selectable number of rows per page
+- Pagination with a selectable number of rows per page and a Go to page box
 - Optional per-user wallpaper from Pixabay, dimmed so the dashboard stays readable
 
 ---
@@ -98,9 +109,6 @@ Click the **Logout** button in the top-right corner of any page.
 
 ## Using the App
 
-Dashboard
-![Stelr Dashboard](screenshots/Stelr_Interface_Dashboard_2026-04-13.png)
-
 ### Adding a link
 Fill in the **Title**, **URL**, and **Rank** fields at the top of the page and
 click **Save**. Rank is a number — lower numbers appear first. You can use any
@@ -108,14 +116,11 @@ numbering scheme you like (1, 2, 3 or 10, 20, 30, etc.). Click **+ Add Another
 Entry** before saving to queue up more rows and add several links at once —
 empty extra rows are ignored, so you don't have to fill in every one you add.
 
-Dashboard
-![Stelr Dashboard](screenshots/Stelr_Interface_Dashboard_2026-04-13.png)
-
 ### Editing a link
 Click the **Edit** button on any row to expand an inline edit form. Change the
 fields you want and click **Save**.
 
-![Editing a link](screenshots/Stelr_Edit_2026-04-13.png)
+![Editing a link inline](screenshots/stelr-edit-2026-12-09.png)
 
 ### Deleting a link
 Click the **Delete** button on any row. You will be asked to confirm before the
@@ -128,6 +133,8 @@ match), and/or pick a rank comparison (`<`, `<=`, `==`, `>=`, `>`) with a value
 to only show links whose rank satisfies it. A **Group** dropdown in the same
 panel narrows the list to a single group or to ungrouped links. Filters can
 be combined. Click **Clear** to reset.
+
+![Links filtered to the Dev group with rank ≤ 200, URL column shown](screenshots/stelr-filter-2026-12-09.png)
 
 ### Sorting links
 Click any of the **Rank**, **Title**, or **URL** column headers to sort the
@@ -170,6 +177,8 @@ Use the **Manage Groups** panel to create, rename, or delete groups (folders)
 for your links. When adding or editing a link, pick a group from the
 **Group** dropdown, or leave it as "No Group". Deleting a group does not
 delete its links — they simply become ungrouped.
+
+![The Manage Groups and API Tokens panels](screenshots/stelr-groups-tokens-2026-12-09.png)
 
 ### Managing API tokens
 Use the **API Tokens** panel to create personal access tokens for the [REST
@@ -216,6 +225,8 @@ API](#wallpaper).
 
 The admin panel is accessible via the **Admin** button in the header, visible
 only to admin accounts. It is available at **/admin**.
+
+![The admin panel with one sign-up waiting for approval](screenshots/stelr-admin-2026-12-09.png)
 
 ### Registration Toggle
 Enable or disable the public registration page with a single button. When
